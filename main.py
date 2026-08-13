@@ -368,15 +368,23 @@ async def main():
 
     print("\nEngineering AI Agent")
     print("--------------------")
+    print("Type 'quit' or 'exit' to stop.\n")
 
-    question = input(
-        "\nAsk a question: "
-    )
+    while True:
+        question = input("Ask a question: ").strip()
 
-    answer = await run_agent(question)
+        if not question:
+            continue
 
-    print("\nAgent:")
-    print(answer)
+        if question.lower() in {"quit", "exit"}:
+            print("Goodbye!")
+            break
+
+        answer = await run_agent(question)
+
+        print("\nAgent:")
+        print(answer)
+        print()
 
 
 if __name__ == "__main__":
