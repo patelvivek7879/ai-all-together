@@ -1,4 +1,7 @@
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.fastmcp import FastMCP
+except ImportError:  # pragma: no cover - compatibility for older installs
+    from mcp import FastMCP
 
 mcp = FastMCP("Engineering Tools")
 

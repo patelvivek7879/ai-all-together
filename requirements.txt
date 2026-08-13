@@ -1,3 +1,4 @@
 openai
 chromadb
-mcp
+mcp>=1.2.0
+fastmcp

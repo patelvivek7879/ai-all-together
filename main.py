@@ -1,6 +1,7 @@
 import os
 import json
 import chromadb
+import sys
 
 from openai import OpenAI
 
@@ -100,11 +101,17 @@ def search_rag(query: str):
 
 async def run_agent(user_question: str):
 
+    # server_params = StdioServerParameters(
+    #     command="python",
+    #     args=["mcp_server.py"],
+    #     env=os.environ.copy(),
+    # )
+
     server_params = StdioServerParameters(
-        command="python",
-        args=["mcp_server.py"],
-        env=os.environ.copy(),
-    )
+    command=sys.executable,
+    args=["mcp_server.py"],
+    env=os.environ.copy(),
+)
 
     async with stdio_client(server_params) as (read, write):
 
